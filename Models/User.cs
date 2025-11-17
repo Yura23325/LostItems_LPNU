@@ -1,12 +1,24 @@
-namespace LPNU_LostAndFound.Models
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace LPNU_Library.Models
 {
     public class User
     {
-        public int UserID { get; set; }
-        public string UserEmail { get; set; }
-        public string UserPassword { get; set; }
-        public int NumOfFoundedItems { get; set; }
-        public int NumOfLostedItems { get; set; }
-        public string UserStatus { get; set; }
+        [Key]
+        public Guid UserId { get; set; } = Guid.NewGuid();
+
+        [Required]
+        [MaxLength(100)]
+        public string FullName { get; set; }
+
+        [Required]
+        [EmailAddress]
+        [MaxLength(150)]
+        public string Email { get; set; }
+
+        [Required]
+        [MaxLength(150)]
+        public string LpnuEmail { get; set; }
     }
 }
