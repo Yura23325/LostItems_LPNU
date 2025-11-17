@@ -7,16 +7,14 @@ namespace LPNU_Library.Models
     public class Issue
     {
         [Key]
-        public Guid IssueId { get; set; } = Guid.NewGuid();
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]
-        [ForeignKey("User")]
         public Guid UserId { get; set; }
 
         public User User { get; set; }
 
         [Required]
-        [ForeignKey("Book")]
         public Guid BookId { get; set; }
 
         public Book Book { get; set; }
